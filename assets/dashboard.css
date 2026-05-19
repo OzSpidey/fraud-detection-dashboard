@@ -1,0 +1,96 @@
+/* dashboard.css - Dark glassmorphism theme for Fraud Detection Dashboard */
+
+/* ---- Base ---- */
+body {
+    background-color: #0a0a1a !important;
+    color: #e2e2f0;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+* { box-sizing: border-box; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(124,58,237,0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,0.8); }
+
+/* ---- Tabs ---- */
+.nav-tabs { border-bottom: 1px solid rgba(255,255,255,0.08) !important; }
+.nav-tabs .nav-link { color: #6b7280 !important; background: transparent !important;
+    border: none !important; padding: 10px 16px; font-size: 0.875rem;
+    transition: color 0.2s; cursor: pointer; }
+.nav-tabs .nav-link:hover { color: #e2e2f0 !important; }
+.nav-tabs .nav-link.active { color: #7c3aed !important;
+    border-bottom: 2px solid #7c3aed !important; }
+
+/* ---- Dash Tab overrides ---- */
+.tab { background: transparent !important; border: none !important; }
+.tab--selected { color: #7c3aed !important; border-bottom: 2px solid #7c3aed !important; }
+.tab-container { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+/* ---- Select/Dropdown ---- */
+.Select-control { background: rgba(18,18,42,0.95) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important; color: #e2e2f0 !important; }
+.Select-menu-outer { background: rgba(18,18,42,0.98) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important; }
+.Select-option { background: transparent !important; color: #e2e2f0 !important; }
+.Select-option:hover, .Select-option.is-focused { background: rgba(124,58,237,0.2) !important; }
+.Select-value-label { color: #e2e2f0 !important; }
+.Select-placeholder { color: #6b7280 !important; }
+
+/* ---- Form controls ---- */
+.form-select { background-color: rgba(18,18,42,0.95) !important;
+    color: #e2e2f0 !important; border: 1px solid rgba(255,255,255,0.08) !important; }
+input[type=range] { accent-color: #7c3aed; }
+
+/* ---- Cards ---- */
+.card { background: rgba(18,18,42,0.95) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important; border-radius: 8px !important; }
+.card-body { color: #e2e2f0; }
+.card-header { background: rgba(18,18,42,0.95) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important; }
+
+/* ---- Table row coloring ---- */
+.stream-row-fraud { background-color: rgba(239,68,68,0.10) !important; }
+.stream-row-legit { background-color: transparent !important; }
+.stream-row-fp { background-color: rgba(249,115,22,0.12) !important; }
+.stream-row-tp { background-color: rgba(34,197,94,0.12) !important; }
+
+/* ---- Table ---- */
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); }
+th { color: #6b7280; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+td { font-size: 0.8rem; color: #e2e2f0; }
+tr:hover td { background: rgba(255,255,255,0.03); }
+
+/* ---- Badge ---- */
+.badge-fraud { background: #ef4444; color: #fff; padding: 2px 8px;
+    border-radius: 4px; font-size: 0.65rem; font-weight: 600; }
+.badge-legit { background: #22c55e; color: #fff; padding: 2px 8px;
+    border-radius: 4px; font-size: 0.65rem; font-weight: 600; }
+.badge-status { padding: 4px 12px; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 600; }
+
+/* ---- Graph containers ---- */
+.js-plotly-plot .plotly .main-svg { background: transparent !important; }
+.js-plotly-plot { border-radius: 8px; }
+
+/* ---- Slider ---- */
+.rc-slider-rail { background: rgba(255,255,255,0.1); }
+.rc-slider-track { background: #7c3aed; }
+.rc-slider-handle { border-color: #7c3aed !important; background: #7c3aed !important; }
+
+/* ---- Buttons ---- */
+.btn-success { background: #22c55e !important; border-color: #22c55e !important; }
+.btn-secondary { background: rgba(255,255,255,0.08) !important;
+    border-color: rgba(255,255,255,0.12) !important; color: #e2e2f0 !important; }
+.btn-success:hover { background: #16a34a !important; }
+.btn-secondary:hover { background: rgba(255,255,255,0.12) !important; }
+
+/* ---- Tooltip ---- */
+.dash-tooltip { background: rgba(18,18,42,0.98) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    color: #e2e2f0 !important; border-radius: 6px !important; }
