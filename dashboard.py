@@ -1,4 +1,4 @@
-"""dashboard.py - Main Dash application for the Real-Time Fraud Detection Simulator."""
+﻿"""dashboard.py - Main Dash application for the Real-Time Fraud Detection Simulator."""
 from __future__ import annotations
 import logging
 import os
@@ -66,6 +66,7 @@ app = dash.Dash(
     suppress_callback_exceptions=True,
     title=config.APP_TITLE,
 )
+server = app.server
 
 
 # ===========================================================================
@@ -674,3 +675,4 @@ if __name__ == "__main__":
     )
     logger.info("Starting Fraud Detection Dashboard on http://localhost:%d", config.APP_PORT)
     app.run(debug=False, port=config.APP_PORT, host=config.APP_HOST)
+

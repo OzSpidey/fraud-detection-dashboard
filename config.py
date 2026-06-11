@@ -1,4 +1,4 @@
-"""
+﻿"""
 config.py - Central configuration for the Fraud Detection Dashboard.
 
 All constants, color tokens, and tunable parameters live here.
@@ -85,7 +85,8 @@ ALERT_MEDIUM_CONFIDENCE_LOW = 0.50
 # ---------------------------------------------------------------------------
 # Dashboard layout
 # ---------------------------------------------------------------------------
-APP_PORT = 8053
+import os
+APP_PORT = int(os.environ.get('PORT', 8053))
 APP_HOST = "0.0.0.0"
 APP_TITLE = "Real-Time Fraud Detection Simulator"
 
@@ -124,3 +125,4 @@ BASE_LAYOUT = dict(
         tickfont=dict(color=MUTED),
     ),
 )
+
