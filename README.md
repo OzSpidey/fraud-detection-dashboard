@@ -1,4 +1,6 @@
-# Real-Time Fraud Detection Simulator
+﻿# Real-Time Fraud Detection Simulator
+
+**Live Demo:** https://fraud-detection-db.onrender.com
 
 > End-to-end machine learning dashboard for credit card fraud detection, XGBoost + Isolation Forest ensemble with SHAP explainability, live transaction stream simulation, and interactive threshold tuning. Built on the IEEE-CIS / Kaggle Credit Card Fraud dataset (284,807 transactions, 0.17% fraud rate).
 
@@ -33,8 +35,8 @@ Watch the model score transactions in real time. A `dcc.Interval` ticks through 
 - **Fraud rate gauge**, running % of flagged transactions vs processed
 - **Cumulative fraud line chart**, fraud count over time with annotated spikes
 - **Scrollable transaction table**, last 50 rows with color-coded fraud/legit badges, ensemble score, XGBoost probability, Isolation Forest anomaly score, and the single top SHAP risk factor per row
-- **Speed selector**, replay at 1×, 5×, 10×, or 50× to stress-test the model at scale
-- **Threshold slider**, drag 0.10–0.90 to see Precision/Recall trade-off update live
+- **Speed selector**, replay at 1Ã—, 5Ã—, 10Ã—, or 50Ã— to stress-test the model at scale
+- **Threshold slider**, drag 0.10â€“0.90 to see Precision/Recall trade-off update live
 
 ### Tab 2, Model Performance
 Full ML diagnostics at a glance:
@@ -54,14 +56,14 @@ Statistical analysis of what makes a transaction fraudulent:
 ### Tab 4, SHAP Explainability
 Global and feature-level model interpretability:
 - **Global SHAP importance**, mean |SHAP| bar chart (top 20 features)
-- **SHAP beeswarm**, 100-sample scatter: x-axis = SHAP value, colored by feature value magnitude; reveals directionality (high V14 → lower fraud risk, etc.)
+- **SHAP beeswarm**, 100-sample scatter: x-axis = SHAP value, colored by feature value magnitude; reveals directionality (high V14 â†’ lower fraud risk, etc.)
 - **Feature detail violin**, select any feature from dropdown to see its SHAP value distribution split by actual label
 
 ### Tab 5, Alert Center
 Audit-ready fraud alert log:
-- Shows only predicted fraud events (score ≥ threshold)
+- Shows only predicted fraud events (score â‰¥ threshold)
 - Sorted by confidence score descending
-- Color-coded confidence badges: HIGH (≥ 0.80), MEDIUM (0.50–0.80)
+- Color-coded confidence badges: HIGH (â‰¥ 0.80), MEDIUM (0.50â€“0.80)
 - Exportable alert table with Time, Amount, Score, XGB probability, ISO score, top risk factor, and true label
 
 ---
@@ -72,14 +74,14 @@ Audit-ready fraud alert log:
 
 ```
 Raw transaction
-    │
-    ├─ Time, Amount → StandardScaler
-    └─ V1–V28      → pass-through (already PCA-scaled)
-    │
-    ├─ XGBClassifier (500 trees, depth=6, lr=0.05)    → xgb_proba  [0,1]
-    └─ IsolationForest (200 trees, contamination=0.2%)  → iso_score  [0,1]
-    │
-    └─ Ensemble: 0.70 × xgb_proba + 0.30 × iso_score
+    â”‚
+    â”œâ”€ Time, Amount â†’ StandardScaler
+    â””â”€ V1â€“V28      â†’ pass-through (already PCA-scaled)
+    â”‚
+    â”œâ”€ XGBClassifier (500 trees, depth=6, lr=0.05)    â†’ xgb_proba  [0,1]
+    â””â”€ IsolationForest (200 trees, contamination=0.2%)  â†’ iso_score  [0,1]
+    â”‚
+    â””â”€ Ensemble: 0.70 Ã— xgb_proba + 0.30 Ã— iso_score
 ```
 
 ### Performance Metrics
@@ -113,7 +115,7 @@ python dashboard.py
 # Open http://localhost:8053
 ```
 
-**First run:** downloads the Credit Card Fraud dataset (~150 MB) and trains the ensemble model (~2–4 minutes). Model and SHAP values are cached to `data/model.pkl` and `data/shap_data.pkl`. All subsequent runs load from cache in seconds.
+**First run:** downloads the Credit Card Fraud dataset (~150 MB) and trains the ensemble model (~2â€“4 minutes). Model and SHAP values are cached to `data/model.pkl` and `data/shap_data.pkl`. All subsequent runs load from cache in seconds.
 
 If the primary download URL fails, the loader automatically falls back to a mirror. If both fail, a statistically equivalent synthetic dataset is generated so the dashboard always runs.
 
@@ -123,16 +125,16 @@ If the primary download URL fails, the loader automatically falls back to a mirr
 
 ```
 fraud-detection-dashboard/
-├── dashboard.py          # Dash app, 5 tabs, 8 callbacks, all layout builders
-├── charts.py             # 14 figure-building functions (stream, ROC, SHAP, patterns)
-├── simulator.py          # Stream state machine, advance_stream(), init_stream_state()
-├── model.py              # XGBoost + IsoForest ensemble, SHAP, artifact persistence
-├── data_loader.py        # Dataset download with primary → fallback → synthetic pipeline
-├── config.py             # All constants, color palette, hyperparameters, BASE_LAYOUT
-├── assets/
-│   └── dashboard.css     # Dark glassmorphism theme, table badge styles
-├── data/                 # Auto-created; holds CSV + model pkl (gitignored)
-└── requirements.txt
+â”œâ”€â”€ dashboard.py          # Dash app, 5 tabs, 8 callbacks, all layout builders
+â”œâ”€â”€ charts.py             # 14 figure-building functions (stream, ROC, SHAP, patterns)
+â”œâ”€â”€ simulator.py          # Stream state machine, advance_stream(), init_stream_state()
+â”œâ”€â”€ model.py              # XGBoost + IsoForest ensemble, SHAP, artifact persistence
+â”œâ”€â”€ data_loader.py        # Dataset download with primary â†’ fallback â†’ synthetic pipeline
+â”œâ”€â”€ config.py             # All constants, color palette, hyperparameters, BASE_LAYOUT
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ dashboard.css     # Dark glassmorphism theme, table badge styles
+â”œâ”€â”€ data/                 # Auto-created; holds CSV + model pkl (gitignored)
+â””â”€â”€ requirements.txt
 ```
 
 ---
@@ -144,7 +146,7 @@ fraud-detection-dashboard/
 | Column | Description |
 |---|---|
 | `Time` | Seconds elapsed since first transaction |
-| `V1`–`V28` | PCA-transformed features (anonymized) |
+| `V1`â€“`V28` | PCA-transformed features (anonymized) |
 | `Amount` | Transaction amount in EUR |
 | `Class` | 0 = Legitimate, 1 = Fraud |
 
@@ -156,8 +158,8 @@ Source: [Kaggle Credit Card Fraud Dataset](https://www.kaggle.com/datasets/mlg-u
 
 - **V14 is the single strongest fraud predictor**, negative SHAP values strongly associate with legitimate transactions; large positive values flag fraud
 - **V10, V12, V4** are the next most discriminative PCA components
-- **High-value transactions are not more likely to be fraud**, fraud clusters in the $1–$200 range, not the tail
-- **Night hours (1–4 AM)** show elevated fraud rates, temporal patterns are real and significant
+- **High-value transactions are not more likely to be fraud**, fraud clusters in the $1â€“$200 range, not the tail
+- **Night hours (1â€“4 AM)** show elevated fraud rates, temporal patterns are real and significant
 - **Isolation Forest catches ~12% of fraud** the supervised model misses at the optimal threshold, the ensemble meaningfully improves recall on novel attack patterns
 
 ---
@@ -187,4 +189,5 @@ requests>=2.31.0
 
 ---
 
-*Built with Plotly Dash · XGBoost · Isolation Forest · SHAP · Credit Card Fraud Dataset*
+*Built with Plotly Dash Â· XGBoost Â· Isolation Forest Â· SHAP Â· Credit Card Fraud Dataset*
+
